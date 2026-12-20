@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tra cứu đề án tuyển sinh đại học 2027</title>
+<style>
+:root{--blue:#174b83;--blue2:#2367a8;--bg:#f3f6fa;--ink:#18324b;--muted:#68798a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(135deg,#123d70,#2877b9);color:white;padding:42px 18px 34px;text-align:center}
+.hero h1{margin:0 0 12px;font-size:clamp(23px,4vw,34px);letter-spacing:.3px}
+.hero p{margin:0 auto;max-width:720px;line-height:1.6;color:#e8f2fc}
+.wrap{max-width:1120px;margin:26px auto;padding:0 18px 40px}
+.note{background:#fff8e8;border:1px solid #f0d99e;color:#72551a;border-radius:10px;padding:13px 15px;line-height:1.5;margin-bottom:20px;font-size:14px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.tools input{flex:1;min-width:220px;padding:12px 14px;border:1px solid #cbd6e1;border-radius:9px;font-size:15px;outline-color:var(--blue2)}
+.count{align-self:center;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.school{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);background:white;border:1px solid #e0e7ee;border-radius:13px;padding:20px 14px 17px;min-height:220px;box-shadow:0 3px 12px rgba(20,55,90,.05);transition:.18s}
+.school:hover{transform:translateY(-3px);border-color:#9bbbd9;box-shadow:0 8px 20px rgba(20,55,90,.12);background:#fbfdff}
+.logo{width:88px;height:88px;object-fit:contain;margin:0 auto 12px;padding:5px;border-radius:10px;background:#fff}
+.initials{display:none;width:88px;height:88px;border-radius:50%;background:#e8f1fa;color:var(--blue);font-weight:700;font-size:21px;align-items:center;justify-content:center;margin-bottom:12px;border:1px solid #d4e3f1}
+.school h2{font-size:16px;line-height:1.35;margin:0 0 8px}
+.region{font-size:12px;color:var(--muted);margin-bottom:13px}
+.cta{margin-top:auto;color:var(--blue2);font-size:13px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 18px 28px;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.school{padding:16px 9px;min-height:205px}.logo,.initials{width:72px;height:72px}.school h2{font-size:14px}.hero{padding:32px 16px 27px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>TRA CỨU ĐỀ ÁN TUYỂN SINH 2027</h1>
+</header>
+<main class="wrap">
+  <div class="note"><strong>Lưu ý:</strong> Thông tin/đề án tuyển sinh năm 2027 có thể chưa được tất cả các trường công bố tại thời điểm bạn xem trang. Với trường chưa có đề án 2027, liên kết sẽ dẫn tới cổng tuyển sinh chính thức để cập nhật khi trường đăng tải.</div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Tìm trường đại học..." aria-label="Tìm trường đại học">
+    <span class="count" id="count">32 trường</span>
+  </div>
+  <section class="grid" id="schools">
+
+       <a class="school" href="https://admissions.tnue.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://thumb.wikimedia.org/wikipedia/vi/thumb/0/00/LogodhspTN.svg/1280px-LogodhspTN.svg.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Logo Đại học Sư phạm Thái Nguyên "><span class="initials">TNUE</span><h2>Đại học Sư phạm Thái Nguyên</h2><span class="region">Miền Bắc</span><span class="cta">Xem thông tin tuyển sinh 2027 ↗</span>
+    </a>
+      <a class="school" href="https://tuyensinh.haui.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://vuadulieu.com/wp-content/uploads/2026/12/logo-dai-hoc-cong-nghiep-ha-noi-png.png" alt="Logo Đại học Công nghiệp HN"><span class="initials">HaUI</span><h2>Đại học Công nghiệp Hà Nội</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+        <a class="school" href="https://tuyensinh.tuaf.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS863pPRC_iyVRlJfgr_0LAfLoNFLUVeMpuc9y0DyfA5w&s=10" alt="Logo Đại học Nông Lâm ĐHTN"><span class="initials">TUAF</span><h2>Đại học Nông Lâm - ĐHTN</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+       <a class="school" href="https://tuyensinh.hlu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEyNFNSknLsL5eEWuz3kChUWKEDcXyusrAnErEtJ2BDenQ09VWuFe1IYk&s=10" alt="Logo Đại học Luật Hà Nội"><span class="initials">HLU</span><h2>Đại học Luật Hà Nội</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+        <a class="school" href="https://tuyensinh.ictu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=ictu.edu.vn&sz=128" alt="Logo Đh CNTT & Tuyền thông "><span class="initials">ICTU</span><h2>Đại học Công nghệ Thông tin và Truyền thông</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a> 
+       <a class="school" href="https://tuyensinh.tueba.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrYemmozJXdtZMRzZRw2c_6PQdWz02PHSdpxs4c5q06Q&s=10" alt="Logo Đh Kinh tế và Quản trị kinh doanh"><span class="initials">TUEBA</span><h2>Đại học Kinh tế và Quản trị kinh doanh</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a> 
+       <a class="school" href="https://ump.vnu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://upload.wikimedia.org/wikipedia/vi/b/ba/%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logo Đh Y Dược ĐHQGHN "><span class="initials">UMP</span><h2>Đại học Y Dược - ĐHQGHN</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a> 
+    <a class="school" href="https://hust.edu.vn/vi/news/tin-tuc-su-kien/dai-hoc-bach-khoa-ha-noi-cong-bo-phuong-an-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-656126.html" target="_blank" rel="noopener">
+      <img class="logo" src="https://giaoduc247.vn/uploads/082021/images/bkhn.png" alt="Logo Đại học Bách khoa Hà Nội"><span class="initials">HUST</span><h2>Đại học Bách khoa Hà Nội</h2><span class="region">Miền Bắc</span><span class="cta">Xem thông tin tuyển sinh 2027 ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.vnu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://huongnghiepviet.com/tuyen-sinh/images/truong/2086/dai-hoc-quoc-gia-ha-noi.png" alt="Logo Đại học Quốc gia Hà Nội"><span class="initials">VNU</span><h2>Đại học Quốc gia Hà Nội</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.neu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=neu.edu.vn&sz=128" alt="Logo Đại học Kinh tế Quốc dân"><span class="initials">NEU</span><h2>Đại học Kinh tế Quốc dân</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.hnue.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=hnue.edu.vn&sz=128" alt="Logo Đại học Sư phạm Hà Nội"><span class="initials">HNUE</span><h2>Đại học Sư phạm Hà Nội</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.ftu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvTcskuo5BufbCdd9Q7itA2r7eEnQz5goecU97TqY0UA&s=10" alt="Logo Đại học Ngoại thương"><span class="initials">FTU</span><h2>Đại học Ngoại thương</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://uet.vnu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=uet.vnu.edu.vn&sz=128" alt="Logo Trường Đại học Công nghệ"><span class="initials">UET</span><h2>Đại học Công nghệ – ĐHQGHN</h2><span class="region">Miền Bắc</span><span class="cta">Cổng thông tin tuyển sinh ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.ussh.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=ussh.vnu.edu.vn&sz=128" alt="Logo Đại học Khoa học Xã hội và Nhân văn"><span class="initials">USSH</span><h2>ĐH KHXH và Nhân văn – ĐHQGHN</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.ulis.vnu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=ulis.vnu.edu.vn&sz=128" alt="Logo Đại học Ngoại ngữ"><span class="initials">ULIS</span><h2>Đại học Ngoại ngữ – ĐHQGHN</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.hvtc.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://tuxa.hvtc.edu.vn/media/2024/03/logo.png" alt="Logo Học viện Tài chính"><span class="initials">AOF</span><h2>Học viện Tài chính</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://hvnh.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=hvnh.edu.vn&sz=128" alt="Logo Học viện Ngân hàng"><span class="initials">BA</span><h2>Học viện Ngân hàng</h2><span class="region">Miền Bắc</span><span class="cta">Website chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.ptit.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=ptit.edu.vn&sz=128" alt="Logo Học viện Công nghệ Bưu chính Viễn thông"><span class="initials">PTIT</span><h2>Học viện Công nghệ BCVT</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.utc.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=utc.edu.vn&sz=128" alt="Logo Đại học Giao thông Vận tải"><span class="initials">UTC</span><h2>Đại học Giao thông Vận tải</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.huce.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/4/4b/LOGO_DHXD.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logo Đại học Xây dựng Hà Nội"><span class="initials">HUCE</span><h2>Đại học Xây dựng Hà Nội</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tmu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=tmu.edu.vn&sz=128" alt="Logo Đại học Thương mại"><span class="initials">TMU</span><h2>Đại học Thương mại</h2><span class="region">Miền Bắc</span><span class="cta">Website chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.tnus.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://upload.wikimedia.org/wikipedia/vi/9/9f/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Khoa_h%E1%BB%8Dc%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Th%C3%A1i_Nguy%C3%AAn.svg?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logo Đại học Khoa học – Đại học Thái Nguyên"><span class="initials">TNUS</span><h2>Đại học Khoa học – ĐH Thái Nguyên</h2><span class="region">Miền Bắc</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tnu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=tnu.edu.vn&sz=128" alt="Logo Đại học Thái Nguyên"><span class="initials">TNU</span><h2>Đại học Thái Nguyên</h2><span class="region">Miền Bắc</span><span class="cta">Website chính thức ↗</span>
+    </a>
+      <a class="school" href="https://tvts.udn.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://thumb.wikimedia.org/wikipedia/vi/thumb/f/f4/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg/1280px-Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Logo Đại học Đà Nẵng"><span class="initials">UDN</span><h2>Đại học Đà Nẵng</h2><span class="region">Miền Trung</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.hueuni.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBaVvMWjWlJ_21zz4msv1zVZaqztl4dSkUdGlcndBqig&s=10" alt="Logo Đại học Huế"><span class="initials">HU</span><h2>Đại học Huế</h2><span class="region">Miền Trung</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://dut.udn.vn/TuyenSinh" target="_blank" rel="noopener">
+      <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR-MYkzgucZ4JCP4DDZ-EVX7e5YHluG0R5YKvk1teTIA&s=10" alt="Logo Đại học Bách khoa – Đại học Đà Nẵng"><span class="initials">DUT</span><h2>ĐH Bách khoa – ĐH Đà Nẵng</h2><span class="region">Miền Trung</span><span class="cta">Thông tin tuyển sinh ↗</span>
+    </a>
+    <a class="school" href="https://due.udn.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Logo_DUE.jpg/250px-Logo_DUE.jpg?utm_source=vi.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="Logo Đại học Kinh tế – Đại học Đà Nẵng"><span class="initials">DUE</span><h2>ĐH Kinh tế – ĐH Đà Nẵng</h2><span class="region">Miền Trung</span><span class="cta">Website chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.hcmut.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/f/f0/HCMCUT.svg?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logo Đại học Bách khoa – ĐHQG TP.HCM"><span class="initials">HCMUT</span><h2>ĐH Bách khoa – ĐHQG TP.HCM</h2><span class="region">Miền Nam</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.ueh.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=ueh.edu.vn&sz=128" alt="Logo Đại học Kinh tế TP.HCM"><span class="initials">UEH</span><h2>Đại học Kinh tế TP.HCM</h2><span class="region">Miền Nam</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.uit.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/0/00/Logo_UIT_updated.svg?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logo Đại học Công nghệ Thông tin"><span class="initials">UIT</span><h2>ĐH Công nghệ Thông tin – ĐHQG TP.HCM</h2><span class="region">Miền Nam</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.hcmus.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=hcmus.edu.vn&sz=128" alt="Logo Đại học Khoa học Tự nhiên"><span class="initials">HCMUS</span><h2>ĐH Khoa học Tự nhiên – ĐHQG TP.HCM</h2><span class="region">Miền Nam</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+    <a class="school" href="https://tuyensinh.ctu.edu.vn/" target="_blank" rel="noopener">
+      <img class="logo" src="https://www.google.com/s2/favicons?domain=ctu.edu.vn&sz=128" alt="Logo Đại học Cần Thơ"><span class="initials">CTU</span><h2>Đại học Cần Thơ</h2><span class="region">Miền Nam</span><span class="cta">Cổng tuyển sinh chính thức ↗</span>
+    </a>
+  </section>
+</main>
+<footer>Trang tổng hợp liên kết tới website/cổng tuyển sinh của các trường. Hãy kiểm tra thông báo và đề án tuyển sinh 2027 mới nhất trên website chính thức của từng trường.</footer>
+<script>
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.school')];
+const count=document.getElementById('count');
+cards.forEach(card=>{
+  const img=card.querySelector('.logo');
+  img.addEventListener('error',()=>{img.style.display='none';card.querySelector('.initials').style.display='flex';});
+});
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLocaleLowerCase('vi');
+  let visible=0;
+  cards.forEach(card=>{
+    const show=card.innerText.toLocaleLowerCase('vi').includes(q);
+    card.style.display=show?'flex':'none';
+    if(show) visible++;
+  });
+  count.textContent=visible+' trường';
+});
+</script>
+</body>
+</html>
