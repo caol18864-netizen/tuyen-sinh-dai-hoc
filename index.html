@@ -38,6 +38,38 @@
     .btns { display: flex; gap: 8px; justify-content: flex-end; }
     .btn { padding: 7px 14px; border-radius: 8px; border: 0; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 13px; }
 
+    .anh-goc-noi {
+  position: fixed;      /* Cố định nổi trên màn hình kể cả khi cuộn trang */
+  top: 16px;            /* Cách mép trên 16px */
+  width: 90px;          /* Chiều rộng ảnh trên máy tính (tự chỉnh theo ý muốn) */
+  height: auto;
+  z-index: 999;         /* Luôn nổi lên trên nền và nội dung */
+  border-radius: 12px;  /* Bo góc mềm mại */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* Đổ bóng tạo cảm giác nổi */
+  pointer-events: auto; /* Để false/none nếu bạn không muốn ảnh cản trở việc bấm vào nút bên dưới */
+}
+
+.goc-trai {
+  left: 16px;           /* Cách mép trái 16px */
+}
+
+.goc-phai {
+  right: 16px;          /* Cách mép phải 16px */
+}
+
+/* Tự động thu nhỏ gọn gàng khi xem trên điện thoại */
+@media (max-width: 600px) {
+  .anh-goc-noi {
+    width: 60px;        /* Nhỏ lại để không che chữ trên màn hình hẹp */
+    top: 10px;
+  }
+  .goc-trai {
+    left: 10px;
+  }
+  .goc-phai {
+    right: 10px;
+  }
+}
 .side-links {
     position: fixed;
     top: 50%;
@@ -121,6 +153,10 @@
 </head>
 <body>
 
+ 
+<img src="qr.jpg" alt="Ảnh góc trái" class="anh-goc-noi goc-trai">
+
+<img src="qr.jpg" alt="Ảnh góc phải" class="anh-goc-noi goc-phai">
     <div class="tree-title">
       <a href="danh_sach_truong_2027.html" target="_blank">CÂY THÔNG TUYỂN SINH</a>
     <p class="tree-guide"> (Bấm để xem thông tin tuyển sinh mới nhất 2027 của các trường)</p> </div>
