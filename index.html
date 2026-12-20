@@ -7,7 +7,27 @@
   <style>
    *{ margin: 0; padding: 0; box-sizing: border-box; }
     body { overflow: hidden; height: 100vh; font-family: system-ui, sans-serif; background: radial-gradient(circle at 50% 45%, #0b2239, #050d1a 65%, #02050b); user-select: none; }
-    canvas { display: block; position: fixed; inset: 0; width: 100%; height:100%; z-index: 0;}
+   canvas {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.ground {
+    z-index: 2;
+}
+
+.tree-title {
+    z-index: 4;
+}
+
+.hint {
+    z-index: 4;
+}
     .tree-title { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 4; color: #fef08a; font-size: clamp(20px, 3.5vw, 32px); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 18px rgba(253,224,71,.65), 0 4px 12px rgba(0,0,0,.8); pointer-events: none; white-space: nowrap; }
     .ground { position: fixed; bottom: 0; width: 100%; height: 115px; pointer-events: none; }
     .hint { position: fixed; bottom: 22px; width: 100%; text-align: center; color: #1e293b; font: 600 15px system-ui; pointer-events: none; }
@@ -144,7 +164,7 @@
       { short: "ĐH Bách khoa HN", name: "Đại học Bách khoa Hà Nội", code: "MÃ: BKA", desc: "Đại học kỹ thuật hàng đầu Việt Nam về Công nghệ, Tự động hóa và Khoa học dữ liệu.", url:"Bach_khoa_hn.html", col: "#38bdf8", rx: .17, ry: .10, spd: .010, p: 2.1 },
       { short: "ĐH Kinh tế QTKD", name: "ĐH Kinh tế & QTKD - ĐHTN", code: "MÃ: DTE", desc: "Đào tạo Kinh tế, Tài chính - Ngân hàng, Quản trị kinh doanh và Thương mại điện tử.", url:"KT_QTKD.html", col: "#f472b6", rx: .28, ry: .15, spd: .009, p: 4.2 },
       { short: "ĐH Ngoại thương", name: " Đại học Ngoại thương - HN", code: "MÃ: NTH", desc: "Đào tạo  Kinh tê đối ngoại,Kinh doanh quốc tế,Tài chính - kế toán và logistics.", url: "Ngoai_thuong_hn.html", col: "#4ade80", rx: .31, ry: .12, spd: -.012, p: 1.4 },
-      { short: "ĐH Luật HN", name: " Đại học Luật Hà Nội", code: "MÃ: LPH", desc: "Đào tạo cử nhân Luật,Luật Kinh tế và Luật Thương mại quốc tế uy tín hàng đầu.", url: "Luat_hn.html", col: "fb7185", rx: .19, ry: .16, spd: -.010, p: 3.0}
+      { short: "ĐH Luật HN", name: " Đại học Luật Hà Nội", code: "MÃ: LPH", desc: "Đào tạo cử nhân Luật,Luật Kinh tế và Luật Thương mại quốc tế uy tín hàng đầu.", url: "Luat_hn.html", col: "#fb7185", rx: .19, ry: .16, spd: -.010, p: 3.0}
     ];
 
     // 2. Cây thông dày hạt (2800 hạt)
@@ -203,7 +223,7 @@ snow.forEach(s => {
       tree.map(p => {
         const ang = p.a + t * (.012 + burst * .03), rad = p.r * maxR * (1 + burst * .3), z = Math.sin(ang) * rad, sc = 520 / (520 + z);
         return { x: cx + Math.cos(ang) * rad * sc, y: topY + p.y * treeH, z, sc, p };
-      }).sort((a, b) => b.z - a.z).forEach(d => {ctx.globalAlpha = .45 + .55 * Math.sin(t * .05 + d.p.tw);
+      }).sort((a, b) => b.z - a.z).forEach(d => {ctx.globalAlpha = .45 + .55 * ( 0.5 + 0.5 * Math.sin(t * .05 + d.p.tw);
         ctx.fillStyle = d.p.col; ctx.beginPath(); ctx.arc(d.x, d.y, d.p.s * d.sc, 0, 6.28); ctx.fill();
       });
 
