@@ -123,7 +123,7 @@
     </div>
   </div>
 
-  <audio id="treeMusic" src="https://github.com/caol18864-netizen/tuyen-sinh-dai-hoc/blob/main/Playlits%20Gi%C3%A1ng%20Sinh%20-%20Nh%E1%BA%A1c%20noel%20hot%20-%20H%C3%B2a%20Nh%E1%BB%8Bp%20Gi%C3%A1ng%20Sinh........mp3" loop preload="auto"></audio>
+  <audio id="treeMusic" src="Playlits Giáng Sinh - Nhạc Noel hot - Hòa Nhịp Giáng Sinh........mp3" loop preload="auto"></audio>
 <script>
   document.addEventListener("pointerdown", function playTreeMusic() {
     const audio = document.getElementById("treeMusic");
@@ -144,7 +144,7 @@
       { short: "ĐH Bách khoa HN", name: "Đại học Bách khoa Hà Nội", code: "MÃ: BKA", desc: "Đại học kỹ thuật hàng đầu Việt Nam về Công nghệ, Tự động hóa và Khoa học dữ liệu.", url:"Bach_khoa_hn.html", col: "#38bdf8", rx: .17, ry: .10, spd: .010, p: 2.1 },
       { short: "ĐH Kinh tế QTKD", name: "ĐH Kinh tế & QTKD - ĐHTN", code: "MÃ: DTE", desc: "Đào tạo Kinh tế, Tài chính - Ngân hàng, Quản trị kinh doanh và Thương mại điện tử.", url:"KT_QTKD.html", col: "#f472b6", rx: .28, ry: .15, spd: .009, p: 4.2 },
       { short: "ĐH Ngoại thương", name: " Đại học Ngoại thương - HN", code: "MÃ: NTH", desc: "Đào tạo  Kinh tê đối ngoại,Kinh doanh quốc tế,Tài chính - kế toán và logistics.", url: "Ngoai_thuong_hn.html", col: "#4ade80", rx: .31, ry: .12, spd: -.012, p: 1.4 },
-      { short: "ĐH Luật HN", name: " Đại học Luật Hà Nội", code: "MÃ: LPH", desc: "Đào tạo cử nhân Luật,Luật Kinh tế và Luật Thương mại quốc tế uy tín hàng đầu.", url: "file:///C:/Users/HP/Luat_hn.html", col: "fb7185", rx: .19, ry: .16, spd: -.010, p: 3.0}
+      { short: "ĐH Luật HN", name: " Đại học Luật Hà Nội", code: "MÃ: LPH", desc: "Đào tạo cử nhân Luật,Luật Kinh tế và Luật Thương mại quốc tế uy tín hàng đầu.", url: "Luat_hn.html", col: "fb7185", rx: .19, ry: .16, spd: -.010, p: 3.0}
     ];
 
     // 2. Cây thông dày hạt (2800 hạt)
@@ -163,8 +163,7 @@
     ];
 
     const snow = Array.from({ length: 300 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2, v: .4 + Math.random() * .8 }));
-
-  const c = document.getElementById('c'), ctx = c.getContext('2d'), m = document.getElementById('m');
+  
 // Hàm vẽ hình bo góc tương thích nhiều trình duyệt
 function drawRoundRect(ctx, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
