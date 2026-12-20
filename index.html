@@ -222,8 +222,8 @@ snow.forEach(s => {
       // Cây thông 3D xoay
       tree.map(p => {
         const ang = p.a + t * (.012 + burst * .03), rad = p.r * maxR * (1 + burst * .3), z = Math.sin(ang) * rad, sc = 520 / (520 + z);
-        return { x: cx + Math.cos(ang) * rad * sc, y: topY + p.y * treeH, z, sc, p };
-      }).sort((a, b) => b.z - a.z).forEach(d => {ctx.globalAlpha = .45 + .55 * ( 0.5 + 0.5 * Math.sin(t * .05 + d.p.tw)
+        return { x: cx + Math.cos(ang) * rad * sc, y: topY + p.y * treeH, z, sc, p };});
+        .sort((a, b) => b.z - a.z).forEach(d => {ctx.globalAlpha = .45 + .55 * 0.5 + 0.5 * Math.sin(t * .05 + d.p.tw);
         ctx.fillStyle = d.p.col; ctx.beginPath(); ctx.arc(d.x, d.y, d.p.s * d.sc, 0, 6.28); ctx.fill();
       });
 
