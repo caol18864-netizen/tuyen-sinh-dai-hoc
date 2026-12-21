@@ -128,7 +128,7 @@
     font-size: 10px;
     line-height: 1.4;
 } 
-  
+
   </style>
 </head>
 <body>
@@ -142,7 +142,7 @@
   <canvas id="c"></canvas>
   <svg class="ground" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#f8fafc" d="M0,38 C240,12 420,58 720,34 C1020,10 1240,48 1440,26 L1440,120 L0,120 Z"/></svg>
 <div class="hint"> Chạm để xem thông tin tuyển sinh của một số trường đại học miền Bắc nhé 🎄🦋
-    <br>( tham khảo các tổ hợp xét tuyển <a href="file:///C:/Users/HP/to_hop_xet_tuyen.html"
+    <br>( tham khảo các tổ hợp xét tuyển <a href="to_hop_xet_tuyen.html"
        target="_blank"
        style="color: #7712c9; position: relative; z-index: 10; pointer-events: auto;">
        tại đây </a>  ) 
@@ -169,7 +169,7 @@
   });
 
     const c = document.getElementById('c'), ctx = c.getContext('2d'), m = document.getElementById('m');
-    let W, H, treeTime = 0, burst = 0, hits = [];
+    let W, H, t = 0, burst = 0, hits = [];
     const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
     resize(); onresize = resize;
 
