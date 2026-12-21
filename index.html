@@ -169,7 +169,7 @@
   });
 
     const c = document.getElementById('c'), ctx = c.getContext('2d'), m = document.getElementById('m');
-    let W, H, t = 0, burst = 0, hits = [];
+    let W, H, treeTime = 0, burst = 0, hits = [];
     const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
     resize(); onresize = resize;
 
