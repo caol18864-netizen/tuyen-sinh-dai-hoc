@@ -339,12 +339,50 @@ snow.forEach(s => {
       });
 
       // Hộp quà hình chữ nhật + nắp + ruy băng dưới gốc cây
-      gifts.forEach((g, idx) => {
-        const x = cx + g.dx - g.w / 2, y = topY + treeH + g.dy - g.h;
-        ctx.globalAlpha = .88 + .12 * Math.sin(t * .08 + idx);
-        ctx.fillStyle = g.c; ctx.shadowColor = g.c; ctx.shadowBlur = 10;
-        drawRoundRect(ctx, x, y + 6, g.w, g.h - 6, 3);
-ctx.fill();
+     // HỘP QUÀ RESPONSIVE
+gifts.forEach((g, idx) => {
+    const scale = Math.min(1, W / 450);
+
+    const x = cx + g.dx * scale - g.w * scale / 2;
+    const y = topY + treeH + g.dy * scale - g.h * scale;
+
+    ctx.save();
+    ctx.globalAlpha = .88 + .12 * Math.sin(t * .08 + idx);
+
+    ctx.fillStyle = g.c;
+    ctx.shadowColor = g.c;
+    ctx.shadowBlur = 10 * scale;
+
+    drawRoundRect(
+        ctx, x, y + 6 * scale,
+        g.w * scale, (g.h - 6) * scale,
+        3 * scale
+    );
+    ctx.fill();
+
+    drawRoundRect(
+        ctx, x - 3 * scale, y,
+        (g.w + 6) * scale, 8 * scale,
+        3 * scale
+    );
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = g.r;
+
+    ctx.fillRect(
+        x + g.w * scale / 2 - 2.5 * scale,
+        y, 5 * scale, g.h * scale
+    );
+
+    ctx.fillRect(
+        x - 3 * scale,
+        y + g.h * scale / 2 + scale,
+        (g.w + 6) * scale, 4 * scale
+    );
+
+    ctx.restore();
+});
 
 drawRoundRect(ctx, x - 3, y, g.w + 6, 8, 3);
 ctx.fill();
