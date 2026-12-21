@@ -313,7 +313,12 @@ function drawRoundRect(ctx, x, y, w, h, r) {
 }
     function loop() {
       t++; burst *= .95; ctx.clearRect(0, 0, W, H);
-      const cx = W / 2, topY = H * .21, treeH = H * .63, maxR = Math.min(W * .24, 210);
+     const cx = W / 2;
+const isMobile = W <= 600;
+
+const topY = isMobile ? H * .16 : H * .21;
+const treeH = isMobile ? H * .55 : H * .63;
+const maxR = Math.min(W * .24, 210);
 
    // Tuyết rơi full màn hình
 ctx.fillStyle = "rgba(255,255,255,.75)";
@@ -343,8 +348,10 @@ snow.forEach(s => {
 gifts.forEach((g, idx) => {
     const scale = Math.min(1, W / 450);
 
-    const x = cx + g.dx * scale - g.w * scale / 2;
-    const y = topY + treeH + g.dy * scale - g.h * scale;
+   const scale = isMobile ? 0.65 : 1;
+
+const x = cx + g.dx * scale - g.w * scale / 2;
+const y = topY + treeH + g.dy * scale - g.h * scale;
 
     ctx.save();
     ctx.globalAlpha = .88 + .12 * Math.sin(t * .08 + idx);
