@@ -346,9 +346,7 @@ snow.forEach(s => {
       // Hộp quà hình chữ nhật + nắp + ruy băng dưới gốc cây
      // HỘP QUÀ RESPONSIVE
 gifts.forEach((g, idx) => {
-    const scale = Math.min(1, W / 450);
-
-   const scale = isMobile ? 0.65 : 1;
+    const scale = isMobile ? Math.min(0.65,W/450):Math.min(1, W / 450);
 
 const x = cx + g.dx * scale - g.w * scale / 2;
 const y = topY + treeH + g.dy * scale - g.h * scale;
