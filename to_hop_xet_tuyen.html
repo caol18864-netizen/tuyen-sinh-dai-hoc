@@ -1,106 +1,407 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Các Tổ Hợp Xét Tuyển</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng tra cứu 61 tổ hợp xét tuyển Đại học</title>
   <style>
-    body {
-      margin: 0;
-      padding: 24px 16px;
-      font-family: system-ui, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
+    :root {
+      --primary: #1a3a6b;
+      --primary-light: #2b5ca8;
+      --bg: #f4f7fb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
     }
-    .box {
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
       max-width: 1000px;
       margin: 0 auto;
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 20px 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 22px 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(26, 58, 107, 0.16);
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
       border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
     }
-    h1 {
-      margin: 0 0 16px;
-      font-size: 1.6rem;
-      color: #1e3a8a;
+
+    .search-box input:focus {
+      border-color: var(--primary-light);
     }
-    p {
-      margin: 0 0 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-      color: #0f172a;
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    p:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
+
+    .filter-btn {
+      padding: 7px 13px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 18px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: all 0.2s;
     }
-    strong {
-      color: #1e3a8a;
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .count-info {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      background: #fff;
+      border-radius: 10px;
+      overflow-x: auto;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    thead th {
+      background-color: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    thead th:first-child,
+    tbody td:first-child {
+      width: 18%;
+      text-align: center;
+    }
+
+    thead th:nth-child(2),
+    tbody td:nth-child(2) {
+      width: 52%;
+    }
+
+    thead th:last-child,
+    tbody td:last-child {
+      width: 30%;
+      text-align: center;
+    }
+    tbody tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    tbody tr:hover {
+      background-color: #eef4fc;
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    .code-badge {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eaf1fb;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-link:hover {
+      background: var(--primary-light);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 16px !important;
+      color: var(--muted);
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: #fff8e6;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.3rem;
+      }
+      thead th,
+      tbody td {
+        padding: 10px 10px;
+        font-size: 0.88rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Các Tổ Hợp Xét Tuyển</h1>
-    <p><strong>A00</strong>(Toán – Vật lí – Hóa học): <br>- Đại học Bách khoa Hà Nội: ngành Kỹ thuật điện, Kỹ thuật điều khiển – Tự động hóa, Kỹ thuật cơ khí, Kỹ thuật hóa học, Công nghệ thông tin...
-<br>- Đại học Kinh tế Quốc dân: ngành Kinh tế, Tài chính – Ngân hàng, Kế toán, Kiểm toán, Quản trị kinh doanh, Logistics...
-<br>- Đại học Dược Hà Nội: ngành Dược học, Hóa dược, Hóa học...
-<br>- Đại học Kỹ thuật Công nghiệp – ĐH Thái Nguyên: ngành Kỹ thuật cơ khí, Kỹ thuật điện, Kỹ thuật ô tô, Công nghệ chế tạo máy...</p>
-    <p><strong>A01</strong>(Toán – Vật lí – Tiếng Anh): <br>- Trường Đại học Công nghệ – ĐHQGHN: ngành Công nghệ thông tin, Khoa học máy tính, Trí tuệ nhân tạo, Kỹ thuật điện tử – viễn thông...
-<br>- Học viện Công nghệ Bưu chính Viễn thông: ngành An toàn thông tin, Công nghệ thông tin, Công nghệ đa phương tiện, Marketing...
-<br>- Trường Đại học Ngoại thương: ngành Kinh tế, Kinh tế quốc tế, Kinh doanh quốc tế, Tài chính – Ngân hàng...
-<br>- Trường Đại học Giao thông Vận tải: ngành Logistics và Quản lý chuỗi cung ứng, Kỹ thuật ô tô, Công nghệ thông tin...</p>
-    <p><strong>B00</strong>(Toán – Hóa học – Sinh học): <br>- Trường Đại học Y Hà Nội: ngành Y khoa, Răng – Hàm – Mặt, Y học cổ truyền, Điều dưỡng, Kỹ thuật xét nghiệm y học...
-<br>- Trường Đại học Y Dược – ĐH Thái Nguyên: ngành Y khoa, Dược học, Răng – Hàm – Mặt, Y học dự phòng, Điều dưỡng...
-<br>- Trường Đại học Khoa học Tự nhiên – ĐHQGHN: ngành Sinh học, Công nghệ sinh học, Hóa học, Khoa học môi trường...
-<br>- Học viện Nông nghiệp Việt Nam: ngành Thú y, Chăn nuôi, Công nghệ thực phẩm, Công nghệ sinh học...</p>
-    <p><strong>C00</strong>(Ngữ văn – Lịch sử – Địa lí): <br>- Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN: ngành Báo chí, Tâm lý học, Quan hệ công chúng, Du lịch, Lịch sử, Văn học...
-<br>- Trường Đại học Luật Hà Nội: ngành Luật, Luật kinh tế, Luật thương mại quốc tế...
-<br>- Học viện Báo chí và Tuyên truyền: ngành Báo truyền hình, Báo mạng điện tử, Truyền thông đa phương tiện, Xã hội học...
-<br>- Trường Đại học Sư phạm – ĐH Thái Nguyên: ngành Sư phạm Ngữ văn, Sư phạm Lịch sử, Sư phạm Địa lí,...</p>
-    <p><strong>C01</strong>(Ngữ văn – Toán – Vật lí): <br>- Đại học Bách khoa Hà Nội: ngành Kỹ thuật điện, Kỹ thuật cơ khí, Kỹ thuật điều khiển – Tự động hóa, Vật lí kỹ thuật...
-<br>- Trường Đại học Luật – ĐHQGHN: ngành Luật, Luật kinh tế, Luật thương mại quốc tế...
-<br>- Trường Đại học Giao thông Vận tải: ngành Kỹ thuật ô tô, Công nghệ thông tin, Kỹ thuật xây dựng công trình giao thông...
-<br>- Trường Đại học Mỏ – Địa chất: ngành Công nghệ thông tin, Kỹ thuật dầu khí, Kỹ thuật địa chất...</p>
-     <p><strong>C03</strong>(Ngữ văn – Toán – Lịch sử): <br>- Trường Đại học Luật – ĐHQGHN: ngành Luật, Luật kinh tế...
-<br>- Học viện Báo chí và Tuyên truyền: ngành Lịch sử, Xây dựng Đảng và Chính quyền nhà nước, Triết học...
-<br>- Trường Đại học Sư phạm Hà Nội: ngành Sư phạm Lịch sử, Giáo dục Chính trị, Việt Nam học...
-<br>- Học viện Biên phòng: ngành Biên phòng, Luật...</p>
-      <p><strong>C04</strong>(Ngữ văn – Toán – Địa lí): <br>- Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN: ngành Quản trị dịch vụ du lịch và lữ hành, Địa lí học, Quản lý tài nguyên và môi trường...
-<br>- Trường Đại học Thương mại. Xét tuyển các ngành Quản trị khách sạn, Quản trị dịch vụ du lịch và lữ hành...
-<br>- Trường Đại học Tài nguyên và Môi trường Hà Nội: ngành Quản lý đất đai, Biến đổi khí hậu và Phát triển bền vững, Du lịch...
-<br>- Trường Đại học Sư phạm – ĐH Thái Nguyên: ngành Sư phạm Địa lí,...</p>
-     <p><strong>D01</strong>(Toán – Ngữ văn – Tiếng Anh): <br>- Trường Đại học Thương mại: ngành Marketing, Thương mại điện tử, Quản trị kinh doanh, Quản trị khách sạn, Ngôn ngữ Anh...
-<br>- Học viện Tài chính: ngành Tài chính – Ngân hàng, Kế toán, Kiểm toán, Hải quan và Logistics, Kinh tế...
-<br>- Học viện Ngoại giao: ngành Quan hệ quốc tế, Truyền thông quốc tế, Kinh tế quốc tế, Luật quốc tế...
-<br>- Trường Đại học Hà Nội: ngành Ngôn ngữ Anh, Ngôn ngữ Trung Quốc, Ngôn ngữ Hàn Quốc, Quản trị kinh doanh (dạy bằng tiếng Anh)...</p>
-    <p><strong>D07:</strong> (Toán – Hóa học – Tiếng Anh) <br>- Đại học Bách khoa Hà Nội: ngành Kỹ thuật hóa học, Kỹ thuật sinh học, Công nghệ thực phẩm, Quản lý tài nguyên và môi trường...
-<br>- Học viện Ngân hàng: ngành Tài chính, Ngân hàng, Kế toán, Công nghệ tài chính, Kinh doanh quốc tế...
-<br>- Trường Đại học Kinh tế Quốc dân: ngành Kinh tế đầu tư, Quản trị nhân lực, Kinh doanh thương mại, Bất động sản...
-<br>- Trường Đại học Sư phạm Hà Nội: ngành Sư phạm Hóa học, Hóa học, Sư phạm Khoa học tự nhiên...</p>
-     <p><strong>D14</strong>(Ngữ văn – Lịch sử – Tiếng Anh): <br>- Học viện Ngân hàng: ngành Kế toán, Kiểm toán, Tài chính, Ngân hàng...
-<br>- Học viện Báo chí và Tuyên truyền: ngành Báo chí, Quan hệ công chúng, Truyền thông đa phương tiện, Xuất bản...
-<br>- Trường Đại học Ngoại ngữ – ĐHQGHN: ngành Ngôn ngữ Anh, Ngôn ngữ Trung Quốc, Ngôn ngữ Hàn Quốc, Ngôn ngữ Nhật...
-<br>- Trường Đại học Sư phạm Hà Nội: ngành Sư phạm Ngữ văn, Sư phạm Lịch sử, Văn học...</p>
-      <p><strong>X01</strong>(Ngữ văn – Toán – GDKTPL): <br>- Đại học Luật Hà Nội: Nhận hồ sơ xét tuyển vào các ngành pháp luật và luật thương mại...
-<br>- Học viện Tài chính: nhóm ngành kế toán, tài chính và quản lý kinh tế...
-<br>- Đại học Công đoàn: Tuyển sinh các ngành luật, quan hệ lao động và quản trị nhân lực...
-<br>- Đại học Sư phạm Hà Nội: ngành giáo dục công dân và giáo dục chính trị.</p>
-     <p><strong>X06</strong>(Toán – Vật lí – Tin học): <br>- 
-<br>- ĐH Bách khoa Hà Nội: Áp dụng cho các chương trình khoa học dữ liệu, kỹ thuật máy tính và tự động hóa...
-<br>- Đại học Công nghệ – ĐHQGHN: các ngành trí tuệ nhân tạo, mạng máy tính và kỹ thuật robot...
-<br>- Đại học Xây dựng Hà Nội: ngành công nghệ thông tin và kỹ thuật hạ tầng...
-<br>- Đại học Công nghệ Thông tin và Truyền thông – ĐH Thái Nguyên: Đào tạo các ngành phần mềm, truyền thông số và kỹ thuật điều khiển...
-</p>
-    <p><strong>X26</strong>(Toán – Tiếng Anh – Tin học): <br>- Học viện Bưu chính Viễn thông: Nhận hồ sơ các ngành công nghệ số, an toàn thông tin, đa phương tiện và kinh doanh...
-<br>- Đại học Thương mại: Tuyển sinh nhiều ngành quản trị, thương mại điện tử và hệ thống thông tin... 
-<br>- Học viện Kỹ thuật Mật mã: Đào tạo các chuyên ngành về bảo mật mạng và kỹ thuật phần mềm...
-<br>- Đại học Thủy lợi: ngành máy tính, kỹ thuật phần mềm và trí tuệ nhân tạo...</p>
+  <div class="container">
+    <header>
+      <h1>Bảng tra cứu 61 tổ hợp xét tuyển Đại học</h1>
+    </header>
 
+    <div class="controls">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Tìm mã tổ hợp hoặc tên môn (VD: A00, Sử, Tin, Anh)..."
+        />
+      </div>
+      <div class="filters" id="filterButtons">
+        <button class="filter-btn active" data-group="ALL">Tất cả</button>
+        <button class="filter-btn" data-group="A">Khối A</button>
+        <button class="filter-btn" data-group="B">Khối B</button>
+        <button class="filter-btn" data-group="C">Khối C</button>
+        <button class="filter-btn" data-group="D">Khối D</button>
+        <button class="filter-btn" data-group="X">Khối X (Mới)</button>
+      </div>
+    </div>
 
-       <p><strong></strong></p>
+    <div class="count-info" id="countInfo">Đang hiển thị 61 / 61 tổ hợp</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã tổ hợp</th>
+            <th>3 môn xét tuyển</th>
+            <th>Link xem ngành &amp; trường</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Lưu ý:</strong> Các đường link sẽ mở sang trang tổng hợp
+      <a href="https://diemthi.tuyensinh247.com/to-hop-mon.html" target="_blank" rel="noopener">diemthi.tuyensinh247.com/to-hop-mon.html</a>
+      (tìm đúng mã tổ hợp để bấm <em>Xem chi tiết</em> các ngành, các trường). Khi chốt nguyện vọng, bạn nên đối chiếu lại với <strong>Đề án tuyển sinh chính thức</strong> của từng trường.
+    </div>
   </div>
+
+  <script>
+    const baseUrl = "https://diemthi.tuyensinh247.com/to-hop-mon.html";
+
+    const combinations = [
+      // Khối A (12)
+      { code: "A00", group: "A", subjects: "Toán, Vật lí, Hóa học" },
+      { code: "A01", group: "A", subjects: "Toán, Vật lí, Tiếng Anh" },
+      { code: "A02", group: "A", subjects: "Toán, Vật lí, Sinh học" },
+      { code: "A03", group: "A", subjects: "Toán, Vật lí, Lịch sử" },
+      { code: "A04", group: "A", subjects: "Toán, Vật lí, Địa lí" },
+      { code: "A05", group: "A", subjects: "Toán, Hóa học, Lịch sử" },
+      { code: "A06", group: "A", subjects: "Toán, Hóa học, Địa lí" },
+      { code: "A07", group: "A", subjects: "Toán, Lịch sử, Địa lí" },
+      { code: "A08", group: "A", subjects: "Toán, Lịch sử, GDKT&PL" },
+      { code: "A09", group: "A", subjects: "Toán, Địa lí, GDKT&PL" },
+      { code: "A10", group: "A", subjects: "Toán, Vật lí, GDKT&PL" },
+      { code: "A11", group: "A", subjects: "Toán, Hóa học, GDKT&PL" },
+
+      // Khối B (6)
+      { code: "B00", group: "B", subjects: "Toán, Hóa học, Sinh học" },
+      { code: "B01", group: "B", subjects: "Toán, Sinh học, Lịch sử" },
+      { code: "B02", group: "B", subjects: "Toán, Sinh học, Địa lí" },
+      { code: "B03", group: "B", subjects: "Toán, Sinh học, Ngữ văn" },
+      { code: "B04", group: "B", subjects: "Toán, Sinh học, GDKT&PL" },
+      { code: "B08", group: "B", subjects: "Toán, Sinh học, Tiếng Anh" },
+
+      // Khối C (15)
+      { code: "C00", group: "C", subjects: "Ngữ văn, Lịch sử, Địa lí" },
+      { code: "C01", group: "C", subjects: "Ngữ văn, Toán, Vật lí" },
+      { code: "C02", group: "C", subjects: "Ngữ văn, Toán, Hóa học" },
+      { code: "C03", group: "C", subjects: "Ngữ văn, Toán, Lịch sử" },
+      { code: "C04", group: "C", subjects: "Ngữ văn, Toán, Địa lí" },
+      { code: "C05", group: "C", subjects: "Ngữ văn, Vật lí, Hóa học" },
+      { code: "C06", group: "C", subjects: "Ngữ văn, Vật lí, Sinh học" },
+      { code: "C07", group: "C", subjects: "Ngữ văn, Vật lí, Lịch sử" },
+      { code: "C08", group: "C", subjects: "Ngữ văn, Hóa học, Sinh học" },
+      { code: "C09", group: "C", subjects: "Ngữ văn, Vật lí, Địa lí" },
+      { code: "C10", group: "C", subjects: "Ngữ văn, Hóa học, Lịch sử" },
+      { code: "C12", group: "C", subjects: "Ngữ văn, Sinh học, Lịch sử" },
+      { code: "C13", group: "C", subjects: "Ngữ văn, Sinh học, Địa lí" },
+      { code: "C14", group: "C", subjects: "Ngữ văn, Toán, GDKT&PL" },
+      { code: "C19", group: "C", subjects: "Ngữ văn, Lịch sử, GDKT&PL" },
+
+      // Khối D (16)
+      { code: "D01", group: "D", subjects: "Ngữ văn, Toán, Tiếng Anh" },
+      { code: "D02", group: "D", subjects: "Ngữ văn, Toán, Tiếng Nga" },
+      { code: "D03", group: "D", subjects: "Ngữ văn, Toán, Tiếng Pháp" },
+      { code: "D04", group: "D", subjects: "Ngữ văn, Toán, Tiếng Trung" },
+      { code: "D05", group: "D", subjects: "Ngữ văn, Toán, Tiếng Đức" },
+      { code: "D06", group: "D", subjects: "Ngữ văn, Toán, Tiếng Nhật" },
+      { code: "D07", group: "D", subjects: "Toán, Hóa học, Tiếng Anh" },
+      { code: "D08", group: "D", subjects: "Toán, Sinh học, Tiếng Anh" },
+      { code: "D09", group: "D", subjects: "Toán, Lịch sử, Tiếng Anh" },
+      { code: "D10", group: "D", subjects: "Toán, Địa lí, Tiếng Anh" },
+      { code: "D11", group: "D", subjects: "Ngữ văn, Vật lí, Tiếng Anh" },
+      { code: "D12", group: "D", subjects: "Ngữ văn, Hóa học, Tiếng Anh" },
+      { code: "D13", group: "D", subjects: "Ngữ văn, Sinh học, Tiếng Anh" },
+      { code: "D14", group: "D", subjects: "Ngữ văn, Lịch sử, Tiếng Anh" },
+      { code: "D15", group: "D", subjects: "Ngữ văn, Địa lí, Tiếng Anh" },
+      { code: "D66", group: "D", subjects: "Ngữ văn, GDKT&PL, Tiếng Anh" },
+
+      // Khối X (12)
+      { code: "X01", group: "X", subjects: "Toán, Ngữ văn, GDKT&PL" },
+      { code: "X02", group: "X", subjects: "Toán, Ngữ văn, Tin học" },
+      { code: "X06", group: "X", subjects: "Toán, Vật lí, Tin học" },
+      { code: "X07", group: "X", subjects: "Toán, Vật lí, Công nghệ" },
+      { code: "X10", group: "X", subjects: "Toán, Hóa học, Tin học" },
+      { code: "X14", group: "X", subjects: "Toán, Sinh học, Tin học" },
+      { code: "X25", group: "X", subjects: "Toán, GDKT&PL, Tiếng Anh" },
+      { code: "X26", group: "X", subjects: "Toán, Tin học, Tiếng Anh" },
+      { code: "X70", group: "X", subjects: "Ngữ văn, Lịch sử, GDKT&PL" },
+      { code: "X74", group: "X", subjects: "Ngữ văn, Địa lí, GDKT&PL" },
+      { code: "X78", group: "X", subjects: "Ngữ văn, GDKT&PL, Tiếng Anh" },
+      { code: "X79", group: "X", subjects: "Ngữ văn, Tin học, Tiếng Anh" }
+    ];
+
+    const tableBody = document.getElementById("tableBody");
+    const searchInput = document.getElementById("searchInput");
+    const countInfo = document.getElementById("countInfo");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let currentGroup = "ALL";
+
+    function render() {
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      const filtered = combinations.filter((item) => {
+        const matchGroup = currentGroup === "ALL" || item.group === currentGroup;
+        const matchKeyword =
+          item.code.toLowerCase().includes(keyword) ||
+          item.subjects.toLowerCase().includes(keyword);
+        return matchGroup && matchKeyword;
+      });
+
+      countInfo.textContent = `Đang hiển thị ${filtered.length} / ${combinations.length} tổ hợp`;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="3" class="empty">Không tìm thấy tổ hợp nào phù hợp với từ khóa "${searchInput.value}".</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = filtered
+        .map(
+          (item) => `
+          <tr>
+            <td><span class="code-badge">${item.code}</span></td>
+            <td>${item.subjects}</td>
+            <td>
+              <a
+                class="btn-link"
+                href="${baseUrl}?khoi=${item.code}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Xem ngành &amp; trường ↗
+              </a>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    searchInput.addEventListener("input", render);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentGroup = btn.dataset.group;
+        render();
+      });
+    });
+
+    render();
+  </script>
 </body>
 </html>
